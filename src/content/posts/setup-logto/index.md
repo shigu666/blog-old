@@ -14,7 +14,7 @@ draft: true
 # 目录
 1. 环境准备
 2. 安装logto
-3. 配置Nginx
+3. 配置反代或CDN
 
 ---
 
@@ -88,8 +88,8 @@ systemctl restart postgresql.service
 
 ```bash
 npm init @logto@latest
-#如果默认下载缓慢，可以使用 --download-url=<url>指定链接
-#npm init @logto@latest -- --download-url=https://gh-proxy.org/https://github.com/logto-io/logto/releases/latest/download/logto.tar.gz
+ #如果默认下载缓慢，可以使用 --download-url=<url>指定链接
+ #npm init @logto@latest -- --download-url=https://gh-proxy.org/https://github.com/logto-io/logto/releases/latest/download/logto.tar.gz
 npm i @logto/cli -g #全局安装logto的cli，便于后续步骤
 ```
 
@@ -102,3 +102,13 @@ logto connector add --official
 ```bash
 logto connector link
 ```
+
+## 配置反代或CDN
+（此处省略）
+
+ *注：* 配置登录的源端口为3001，管理的源端口为3002，均使用HTTPS反代监听443端口，使用sni区分，并需要在 `logto/.env`文件中添加以下配置项
+ ```.env
+TRUST_PROXY_HEADER=true //此配置允许logto信任反向代理传回的ip
+ENDPOINT=<你的登录端点> //如https://logto.shigu.cc
+ADMIN_ENDPOINT=<你的管理端点> //如https://logto-admin.shigu.cc
+ ```
