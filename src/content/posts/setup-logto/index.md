@@ -15,6 +15,7 @@ draft: true
 1. 环境准备
 2. 安装logto
 3. 配置反代或CDN
+4. 配置systemd
 
 ---
 
@@ -104,7 +105,7 @@ logto connector link
 ```
 
 ## 配置反代或CDN
-（此处省略）
+（此处不进行赘述）
 
  *注：* 配置登录的源端口为3001，管理的源端口为3002，均使用HTTPS反代监听443端口，使用sni区分，并需要在 `logto/.env`文件中添加以下配置项
  ```.env
@@ -112,3 +113,5 @@ TRUST_PROXY_HEADER=true //此配置允许logto信任反向代理传回的ip
 ENDPOINT=<你的登录端点> //如https://logto.shigu.cc
 ADMIN_ENDPOINT=<你的管理端点> //如https://logto-admin.shigu.cc
  ```
+
+## 配置systemd
