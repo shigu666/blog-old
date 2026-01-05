@@ -73,11 +73,11 @@ export const profileConfig: ProfileConfig = {
 	// 		// `pnpm add @iconify-json/<icon-set-name>`
 	// 		url: "https://twitter.com",
 	// 	},
-	// 	{
-	// 		name: "Steam",
-	// 		icon: "fa6-brands:steam",
-	// 		url: "https://store.steampowered.com",
-	// 	},
+		{
+			name: "Steam",
+			icon: "fa6-brands:steam",
+			url: "https://steamcommunity.com/id/shigu666/",
+		},
 		{
 			name: "GitHub",
 			icon: "fa6-brands:github",
@@ -97,7 +97,7 @@ export const profileConfig: ProfileConfig = {
 };
 
 export const licenseConfig: LicenseConfig = {
-	enable: false,
+	enable: true,
 	name: "CC BY-NC-SA 4.0",
 	url: "https://creativecommons.org/licenses/by-nc-sa/4.0/",
 };
