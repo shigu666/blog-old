@@ -5,29 +5,36 @@ description: '本地部署一个logto以提供单点登录'
 image: 'logto-logo.png'
 tags: [单点登录, logto, 身份认证, 家里云, PVE, 虚拟机]
 category: 'Web应用'
-draft: true 
+draft: false 
 #lang: ''
 ---
 
 随着自己的东西越来越多，每个站点都要搞一遍登录非常麻烦，所以部署一个单点登录来简化步骤
 
-# 目录
-1. 环境准备
-2. 安装logto
-3. 配置反代或CDN
-4. 配置systemd
-5. 更新版本
+---
+
+## 目录
+
+[1. 环境准备](#环境准备)
+
+[2. 安装logto](#安装logto)
+
+[3. 配置反代或CDN](#配置反代或CDN)
+
+[4. 配置systemd](#配置systemd)
+
+[5. 更新版本](#更新版本)
 
 ---
 
-## 环境准备
+# 环境准备
 
 logto在本地部署时需要以下环境
 
 `Node.js` `>=22.14.0` 以及 `PostgreSQL` `>=14.0`
  **注：** 虽然*logto*文档所写的Node.js版本是`>=18.12.0`，但是该项目实际需要Node.js版本为`>=22.14.0`
 
-部署时使用的系统环境为`debian-13-genericcloud`，使用`Nginx`进行反代
+部署时使用的系统环境为`debian-13-genericcloud`，使用反代或CDN转换端口
 
 先换源为国内源然后更新，不赘述
 
@@ -81,7 +88,7 @@ systemctl restart postgresql.service
 
 ---
 
-## 安装logto
+# 安装logto
 
 ### 交互式安装
 
@@ -91,48 +98,60 @@ logto init #如果默认下载速度慢，使用--download-url=https://gh-proxy.
 #logto init --download-url=https://gh-proxy.org/https://github.com/logto-io/logto/releases/latest/download/logto.tar.gz
 ```
 
- 如果添加--ss则跳过数据库播种（适合已经有数据库升级版本时使用）
+ 如果添加`--ss`则跳过数据库播种（适合已经有数据库升级版本时使用）
 ```bash
  logto init -p /root/logto --download-url=https://gh-proxy.org/https://github.com/logto-io/logto/releases/latest/download/logto.tar.gz --ss
 ```
 
-也可以选用npm进行安装，使用--分隔需要传递的参数
+也可以选用npm进行安装，使用`--`分隔需要传递的参数
 
 ```bash
 #交互式安装
 npm init @logto@latest
 #如果默认下载缓慢，可以使用 --download-url=<url>指定链接
 npm init @logto@latest -- --download-url=https://gh-proxy.org/https://github.com/logto-io/logto/releases/latest/download/logto.tar.gz
-#静默安装
-npm init @logto@latest -- -p /root/logto --download-url=https://gh-proxy.org/https://github.com/logto-io/logto/releases/latest/download/logto.tar.gz --db-url postgresql://your-postgres-dsn:5432/logto
-
 ```
 
-### 添加官方连接器 
+### 静默安装
+
+```bash
+#使用@logto/cli
+logto -p /root/logto --download-url=https://gh-proxy.org/https://github.com/logto-io/logto/releases/latest/download/logto.tar.gz --db-url postgresql://postgres:passwd@localhost:5432/logto
+#使用npm
+npm init @logto@latest -- -p /root/logto --download-url=https://gh-proxy.org/https://github.com/logto-io/logto/releases/latest/download/logto.tar.gz --db-url postgresql://postgres:passwd@localhost:5432/logto
+```
+
+## 添加官方连接器 
 
 ```bash
 logto connector add --official #不建议运行，见说明
 ```
 
-**注**:实际官方连接器已存在，此步骤应跳过，但是文档写明了，若执行本命令，将会导致不兼容的模块被引入（该模块需求更低版本的nodejs），应当执行下面的命令
+**注**:实际官方连接器已存在，此步骤应跳过，但是在官方文档中出现了，若执行本命令，将会导致不兼容的模块被引入（该模块需求更低版本的nodejs），应当执行链接本地连接器的命令
 
-将本地连接器链接到logto
+## 将本地连接器链接到logto
 
 ```bash
 logto connector link
 ```
 
-## 配置反代或CDN
-（此处不进行赘述）
+---
 
- *注：* 配置登录的源端口为3001，管理的源端口为3002，均使用HTTPS反代监听443端口，使用sni区分，并需要在 `logto/.env`文件中添加以下配置项（域名需要在反代或cdn同步配置）
+# 配置反代或CDN
+
+（此处不进行赘述）
+ 
+*注：* 配置登录的源端口为3001，管理的源端口为3002，均使用HTTPS反代监听443端口，使用sni区分，并需要在 `logto/.env`文件中添加以下配置项（域名需要在反代或cdn同步配置）
+
  ```.env
 TRUST_PROXY_HEADER=true //此配置允许logto信任反向代理传回的ip
 ENDPOINT=<你的登录端点> //如https://logto.shigu.cc
 ADMIN_ENDPOINT=<你的管理端点> //如https://logto-admin.shigu.cc
  ```
 
-## 配置systemd
+---
+
+# 配置systemd
 
 创建`/etc/systemd/system/logto.service`
 
@@ -157,7 +176,11 @@ StandardError=syslog
 WantedBy=multi-user.target
 ```
 
-## 更新版本
+---
+
+# 更新版本
+
+logto有更新时可以直接更新，只需要保证数据库和配置文件不变
 
 ```bash
 #停止当前服务
@@ -168,7 +191,7 @@ cp logto/.env ./
 rm -rf logto
 #检查当前@logto/cli版本
 logto -v
-#更新@logto/cli
+#先更新@logto/cli
 npm update -g @logto/cli
 logto -v
 #安装新版本，注意，数据库已经创建，需要通过--ss跳过数据库播种
