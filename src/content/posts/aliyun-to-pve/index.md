@@ -3,7 +3,7 @@ title: 阿里云服务器迁到家里云
 published: 2025-08-31
 description: '从阿里云上拉取的镜像导入到pve本地运行'
 #image: ''
-tags: [阿里云, PVE, 虚拟机]
+tags: [阿里云, PVE, 虚拟机, 家里云]
 category: '家里云'
 draft: false 
 #lang: ''
