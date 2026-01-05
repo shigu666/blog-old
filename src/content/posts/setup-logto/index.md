@@ -1,11 +1,11 @@
 ---
-title: 阿里云服务器迁到家里云
+title: 在家里云部署logto
 published: 2025-11-29
 description: '本地部署一个logto以提供单点登录'
-#image: '![logto-logo.png](logto-logo.png)'
+image: 'logto-logo.png'
 tags: [单点登录, logto, 身份认证, 家里云, PVE, 虚拟机]
 category: 'Web应用'
-draft: true 
+draft: false 
 #lang: ''
 ---
 
@@ -30,10 +30,7 @@ logto在本地部署时需要以下环境
 
 先换源为国内源然后更新，不赘述
 
-安装nginx
-```bash
-apt install nginx -y
-```
+安装nginx、配置ddns、cdn等不再说明
 
 安装Node.js和npm
 
