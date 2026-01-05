@@ -115,3 +115,26 @@ ADMIN_ENDPOINT=<你的管理端点> //如https://logto-admin.shigu.cc
  ```
 
 ## 配置systemd
+
+创建`/etc/systemd/system/logto.service`
+
+```logto.service 
+[Unit]
+Description=Logto
+Documentation=https://docs.logto.io
+# After=ddns-go.target #如果你需要logto在其他服务之后启动可以保留这一行
+Wants=network.target
+
+[Service]
+WorkingDirectory=/root/logto
+ExecStart=/usr/bin/npm start
+Restart=on-abnormal
+RestartSec=5s
+KillMode=mixed
+
+StandardOutput=/var/log/logto.log
+StandardError=syslog
+
+[Install]
+WantedBy=multi-user.target
+```
