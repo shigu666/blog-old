@@ -6,6 +6,6 @@
 
 会搞家里云（Proxmox VE），系统一般用Debian（Ubuntu坑死我了），不会用Arch不是邪教，目前不是xnn。
 
-博客项目使用MIT协议，博客内容均采用[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)（[署名—非商业性使用—相同方式共享 4.0 协议国际版](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)），未特殊声明时均为原创若转载需注明出处
+## 本站源码
 
 ::github{repo="shigu666/blog"}
