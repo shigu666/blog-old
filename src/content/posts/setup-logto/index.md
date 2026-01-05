@@ -16,6 +16,7 @@ draft: true
 2. 安装logto
 3. 配置反代或CDN
 4. 配置systemd
+5. 更新版本
 
 ---
 
@@ -82,21 +83,41 @@ systemctl restart postgresql.service
 
 ## 安装logto
 
-**交互式安装**
+### 交互式安装
 
 ```bash
-npm init @logto@latest
- #如果默认下载缓慢，可以使用 --download-url=<url>指定链接
- #npm init @logto@latest -- --download-url=https://gh-proxy.org/https://github.com/logto-io/logto/releases/latest/download/logto.tar.gz
 npm i @logto/cli -g #全局安装logto的cli，便于后续步骤
+logto init #如果默认下载速度慢，使用--download-url=https://gh-proxy.org/https://github.com/logto-io/logto/releases/latest/download/logto.tar.gz指定下载链接
+#logto init --download-url=https://gh-proxy.org/https://github.com/logto-io/logto/releases/latest/download/logto.tar.gz
 ```
 
-添加官方连接器 **注**:实际官方连接器已存在，此步骤应跳过，但是文档写明了，若执行本命令，将会导致不兼容的模块被引入（该模块需求更低版本的nodejs）
+ 如果添加--ss则跳过数据库播种（适合已经有数据库升级版本时使用）
 ```bash
-logto connector add --official
+ logto init -p /root/logto --download-url=https://gh-proxy.org/https://github.com/logto-io/logto/releases/latest/download/logto.tar.gz --ss
 ```
+
+也可以选用npm进行安装，使用--分隔需要传递的参数
+
+```bash
+#交互式安装
+npm init @logto@latest
+#如果默认下载缓慢，可以使用 --download-url=<url>指定链接
+npm init @logto@latest -- --download-url=https://gh-proxy.org/https://github.com/logto-io/logto/releases/latest/download/logto.tar.gz
+#静默安装
+npm init @logto@latest -- -p /root/logto --download-url=https://gh-proxy.org/https://github.com/logto-io/logto/releases/latest/download/logto.tar.gz --db-url postgresql://your-postgres-dsn:5432/logto
+
+```
+
+### 添加官方连接器 
+
+```bash
+logto connector add --official #不建议运行，见说明
+```
+
+**注**:实际官方连接器已存在，此步骤应跳过，但是文档写明了，若执行本命令，将会导致不兼容的模块被引入（该模块需求更低版本的nodejs），应当执行下面的命令
 
 将本地连接器链接到logto
+
 ```bash
 logto connector link
 ```
@@ -134,4 +155,30 @@ StandardError=syslog
 
 [Install]
 WantedBy=multi-user.target
+```
+
+## 更新版本
+
+```bash
+#停止当前服务
+systemctl disable --now logto
+#备份配置
+cp logto/.env ./
+#删除旧目录
+rm -rf logto
+#检查当前@logto/cli版本
+logto -v
+#更新@logto/cli
+npm update -g @logto/cli
+logto -v
+#安装新版本，注意，数据库已经创建，需要通过--ss跳过数据库播种
+logto init -p /root/logto --download-url=https://gh-proxy.org/https://github.com/logto-io/logto/releases/latest/download/logto.tar.gz --ss
+#还原配置文件
+cp .env logto/
+#链接连接器
+logto connector link
+#更新数据库
+logto db alteration deploy
+#重新启动服务
+systemctl enable --now logto
 ```
