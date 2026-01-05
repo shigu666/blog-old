@@ -1,5 +1,5 @@
 ---
-title: 在家里云部署logto
+title: 在家里云上部署logto
 published: 2026-01-05
 description: '本地部署一个logto以提供单点登录'
 image: 'logto-logo.png'
@@ -24,7 +24,7 @@ draft: true
 logto在本地部署时需要以下环境
 
 `Node.js` `>=22.14.0` 以及 `PostgreSQL` `>=14.0`
- **注：** 虽然*logto*文档所写的Node.js版本是`>=18.12.0`，但是本文使用的该项目实际需要Node.js版本为`>=22.14.0`
+ **注：** 虽然*logto*文档所写的Node.js版本是`>=18.12.0`，但是该项目实际需要Node.js版本为`>=22.14.0`
 
 部署时使用的系统环境为`debian-13-genericcloud`，使用`Nginx`进行反代
 
@@ -104,7 +104,7 @@ logto connector link
 ## 配置反代或CDN
 （此处不进行赘述）
 
- *注：* 配置登录的源端口为3001，管理的源端口为3002，均使用HTTPS反代监听443端口，使用sni区分，并需要在 `logto/.env`文件中添加以下配置项
+ *注：* 配置登录的源端口为3001，管理的源端口为3002，均使用HTTPS反代监听443端口，使用sni区分，并需要在 `logto/.env`文件中添加以下配置项（域名需要在反代或cdn同步配置）
  ```.env
 TRUST_PROXY_HEADER=true //此配置允许logto信任反向代理传回的ip
 ENDPOINT=<你的登录端点> //如https://logto.shigu.cc
